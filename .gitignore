@@ -1,0 +1,19 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# Tauri
+src-tauri/target
+src-tauri/gen
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+
+# OMC agent state
+.omc/
+src-tauri/.omc/

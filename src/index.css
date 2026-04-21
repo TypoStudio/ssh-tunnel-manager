@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --c-app: theme(colors.neutral.100);
+    --c-surface: #ffffff;
+    --c-sidebar: rgba(255, 255, 255, 0.72);
+    --c-border: rgba(0, 0, 0, 0.08);
+    --c-border-strong: rgba(0, 0, 0, 0.14);
+    --c-text: theme(colors.neutral.900);
+    --c-text-muted: theme(colors.neutral.500);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+    --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --c-app: #1a1a1c;
+      --c-surface: #242427;
+      --c-sidebar: rgba(30, 30, 33, 0.72);
+      --c-border: rgba(255, 255, 255, 0.08);
+      --c-border-strong: rgba(255, 255, 255, 0.16);
+      --c-text: theme(colors.neutral.100);
+      --c-text-muted: theme(colors.neutral.400);
+    }
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+      "Pretendard Variable", "Pretendard", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--c-text);
+    background: var(--c-app);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+@layer components {
+  .surface {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+  }
+
+  .titlebar {
+    @apply flex h-11 shrink-0 items-center gap-2 px-3;
+    background: var(--c-sidebar);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .sidebar {
+    background: var(--c-sidebar);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-right: 1px solid var(--c-border);
+  }
+
+  .segmented {
+    @apply inline-flex items-center rounded-lg p-0.5;
+    background: rgba(0, 0, 0, 0.06);
+  }
+  .dark .segmented,
+  :root.dark .segmented {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .segmented > button {
+    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-[12px] font-medium text-neutral-600 transition dark:text-neutral-400;
+  }
+  .segmented > button:hover {
+    @apply text-neutral-900 dark:text-white;
+  }
+  .segmented > button.is-active {
+    background: var(--c-surface);
+    color: var(--c-text);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[7px] border px-2.5 py-[5px] text-[12px] font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+    border-color: var(--c-border-strong);
+    background: var(--c-surface);
+    color: var(--c-text);
+    box-shadow: var(--shadow-subtle);
+  }
+  .btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.03);
+  }
+  .dark .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(180deg, #4c8bff 0%, #2f6bff 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 1px 2px rgba(30, 70, 200, 0.3);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #3b7bff 0%, #1f5bff 100%);
+  }
+
+  .btn-danger {
+    border-color: transparent;
+    background: linear-gradient(180deg, #ff5a5f 0%, #e43a3e 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 1px 2px rgba(200, 30, 30, 0.25);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: linear-gradient(180deg, #e94b4f 0%, #cf2d31 100%);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-[5px] text-[12px] text-neutral-600 transition hover:bg-black/5 active:bg-black/10 dark:text-neutral-300 dark:hover:bg-white/5 dark:active:bg-white/10;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 transition hover:bg-black/5 active:bg-black/10 dark:text-neutral-400 dark:hover:bg-white/5 dark:active:bg-white/10;
+  }
+
+  .input,
+  .select {
+    @apply h-[28px] w-full rounded-[6px] border px-2 text-[12.5px] outline-none transition;
+    border-color: var(--c-border-strong);
+    background: var(--c-surface);
+    color: var(--c-text);
+  }
+  .input:focus,
+  .select:focus {
+    border-color: #3b7bff;
+    box-shadow: 0 0 0 3px rgba(59, 123, 255, 0.2);
+  }
+  textarea.input {
+    @apply h-auto py-1.5;
+  }
+
+  .label {
+    @apply block text-[11px] font-medium uppercase tracking-wide text-neutral-500 dark:text-neutral-400;
+  }
+
+  .field {
+    @apply space-y-[5px];
+  }
+
+  .card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .row-item {
+    @apply relative flex cursor-default items-center gap-2 rounded-lg px-2.5 py-2 transition;
+  }
+  .row-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  .dark .row-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .row-item.is-selected {
+    background: rgba(59, 123, 255, 0.14);
+    color: var(--c-text);
+  }
+  .row-item.is-selected:hover {
+    background: rgba(59, 123, 255, 0.2);
+  }
+
+  .kbd {
+    @apply rounded border border-neutral-300 bg-neutral-100 px-1 py-px font-mono text-[10px] text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-400;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--c-border);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-medium;
+    border-color: var(--c-border);
+    background: var(--c-surface);
+    color: var(--c-text-muted);
+  }
+
+  .status-dot {
+    @apply h-[9px] w-[9px] rounded-full;
+    box-shadow: 0 0 0 2px var(--c-surface);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
