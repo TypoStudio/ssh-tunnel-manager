@@ -16,7 +16,9 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             launch_at_login: false,
-            open_manager_on_launch: false,
+            // First-run default is to open the manager window so new users see
+            // the UI. Once the user toggles it off we persist that choice.
+            open_manager_on_launch: true,
             auto_check_for_updates: true,
             language: "system".to_string(),
         }

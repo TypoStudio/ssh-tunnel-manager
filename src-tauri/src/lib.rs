@@ -128,6 +128,7 @@ pub fn run() {
             commands::get_settings,
             commands::set_settings,
             commands::check_update,
+            commands::install_update,
             commands::show_main_window,
             commands::hide_main_window,
         ])

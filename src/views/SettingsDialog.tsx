@@ -71,10 +71,9 @@ function GeneralTab() {
     try {
       const info = await invoke<UpdateInfo | null>("check_update");
       if (info) {
-        setStatus(`${t("A new version is available")}: ${info.version}`);
-        if (info.htmlUrl) {
-          await openUrl(info.htmlUrl);
-        }
+        // Hand off to the global UpdateDialog via the same event auto-check uses.
+        const { emit } = await import("@tauri-apps/api/event");
+        await emit("update-available", info);
       } else {
         setStatus(t("Up to date"));
       }

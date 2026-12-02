@@ -26,7 +26,7 @@ fn detect_system() -> &'static str {
 pub fn tr(lang: &str, key: &str) -> &'static str {
     match (lang, key) {
         ("ko", "No tunnels configured") => "설정된 터널 없음",
-        ("ko", "Open Manager...") => "관리자 열기…",
+        ("ko", "Open Manager...") => "매니저 열기…",
         ("ko", "Reconnect All") => "모두 재연결",
         ("ko", "Disconnect All") => "모두 끊기",
         ("ko", "Check for Updates...") => "업데이트 확인…",

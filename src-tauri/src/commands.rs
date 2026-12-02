@@ -195,6 +195,11 @@ pub async fn check_update(app: tauri::AppHandle) -> Result<Option<UpdateInfo>, S
     updater::check(&version).await
 }
 
+#[tauri::command]
+pub async fn install_update(app: tauri::AppHandle, download_url: String) -> Result<(), String> {
+    updater::install(app, download_url).await
+}
+
 // --- Window ---
 
 #[tauri::command]

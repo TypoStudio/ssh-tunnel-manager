@@ -7,6 +7,21 @@ dist-ssr
 # Tauri
 src-tauri/target
 src-tauri/gen
+src-tauri/WixTools
+src-tauri/WebView2Loader.dll
+
+# TypeScript / Vite build artefacts
+*.tsbuildinfo
+vite.config.d.ts
+
+# macOS bundle outputs
+*.dmg
+*.app
+
+# Windows installer outputs
+*.msi
+*.exe
+*.nupkg
 
 # IDE
 .vscode/*

@@ -3,12 +3,14 @@ import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useStore } from "./store";
+import type { UpdateInfo } from "./types";
 import { TunnelsPane } from "./views/TunnelsPane";
 import { SSHConfigPane } from "./views/SSHConfigPane";
 import { SettingsDialog } from "./views/SettingsDialog";
 import { ImportDialog } from "./views/ImportDialog";
 import { HelpDialog } from "./views/HelpDialog";
 import { ProcessListDialog } from "./views/ProcessListDialog";
+import { UpdateDialog } from "./views/UpdateDialog";
 import {
   IconGear,
   IconHelp,
@@ -27,17 +29,15 @@ export default function App() {
   const [showImport, setShowImport] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showProcesses, setShowProcesses] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
 
   useEffect(() => {
     init();
     const unlisten: Array<Promise<() => void>> = [
       listen("open-settings", () => setShowSettings(true)),
       listen("open-check-updates", () => setShowSettings(true)),
-      listen<{ version: string; htmlUrl: string }>("update-available", (event) => {
-        const { version, htmlUrl } = event.payload;
-        if (confirm(`A new version is available: v${version}\n\nOpen release page?`)) {
-          import("@tauri-apps/plugin-opener").then((m) => m.openUrl(htmlUrl));
-        }
+      listen<UpdateInfo>("update-available", (event) => {
+        setUpdateInfo(event.payload);
       }),
     ];
     return () => {
@@ -116,6 +116,9 @@ export default function App() {
       {showImport && <ImportDialog onClose={() => setShowImport(false)} />}
       {showHelp && <HelpDialog onClose={() => setShowHelp(false)} />}
       {showProcesses && <ProcessListDialog onClose={() => setShowProcesses(false)} />}
+      {updateInfo && (
+        <UpdateDialog info={updateInfo} onClose={() => setUpdateInfo(null)} />
+      )}
     </div>
   );
 }
